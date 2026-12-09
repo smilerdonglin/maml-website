@@ -264,6 +264,7 @@ section{padding-bottom:40px}
     <div class="grid" id="msgrid"></div>
 
     <h2>Undergraduate Researchers &amp; Learning Assistants</h2>
+    <div class="grid" id="uggrid"></div>
     <div class="agroup" style="max-width:950px">
       <ul>
         <li>Sarah Lee <span>Since December 2026</span></li>
@@ -276,7 +277,6 @@ section{padding-bottom:40px}
         <li>Zachary Pecjak <span>Since October 2026</span></li>
         <li>Emilio Garcia <span>Since September 2026</span></li>
         <li>Aliya Kuhl <span>Since September 2026</span></li>
-        <li>Vincent Davis <span>Honors College thesis · Since May 2026</span></li>
         <li>John (Jack) Cuezze <span>Honors College thesis · Since May 2025</span></li>
       </ul>
     </div>
@@ -595,12 +595,17 @@ const MS=[
   {n:"Mohammad Kamil Azim",s:"Since September 2024",img:"images/kamil-azim.jpg",em:"azimmo@oregonstate.edu",li:"https://www.linkedin.com/in/azimmo/",
    bio:"Kamil is an M.S. student in Mechanical Engineering at the School of Mechanical, Industrial, and Manufacturing Engineering (MIME) at Oregon State University. He previously earned his B.S. in Electrical and Computer Engineering from Oregon State University with a minor in Computer Science. Prior to graduate school, Kamil gained nearly three years of industry experience supporting advanced semiconductor manufacturing and hyperscale data center operations through engineering roles at Nikon Precision, Tokyo Electron, and Amazon Web Services (AWS).<br><br>His current interests lie at the intersection of advanced manufacturing, additive manufacturing, machine learning, and data-driven engineering. His graduate project focuses on developing AI-assisted tools to support additive manufacturing research by improving the organization, retrieval, and analysis of experimental data and scientific literature. Kamil is particularly interested in applying machine learning and intelligent data management techniques to accelerate research workflows and enable more efficient analysis of laser processing, thermal imaging, and materials characterization data."}
 ];
+const UG=[
+  {n:"Vincent (Vince) Davis",s:"Honors College thesis · Since May 2026",img:"images/vince-davis.jpg",li:"https://www.linkedin.com/in/vince-davis-8391bb32a/",w:"https://vincedesigns.com",
+   bio:"Vince Davis is an undergraduate student in Mechanical Engineering at Oregon State University, specializing in materials design and manufacturing, and a participant in the MECOP program. His professional experience includes two internships: one at Intel in 2024 and one at Precision Castparts Corporation Small Structurals Business Operations (PCC SSBO) in 2025. In the lab, he works on 3D scanning and related projects, and he expects to graduate in 2027."}
+];
 function card(m){
   /* icons render only for links provided in the member data (em, gs, li) */
   let icons='';
   if(m.em) icons+=`<a href="mailto:${m.em}" title="Email">\u2709</a>`;
   if(m.gs) icons+=`<a href="${m.gs}" target="_blank" rel="noopener" title="Google Scholar">G</a>`;
   if(m.li) icons+=`<a href="${m.li}" target="_blank" rel="noopener" title="LinkedIn">in</a>`;
+  if(m.w) icons+=`<a href="${m.w}" target="_blank" rel="noopener" title="Personal website">⌂</a>`;
   const init=m.n.split(' ').map(w=>w[0]).slice(0,2).join('');
   return `<div class="card">
     <div class="ph">${m.img?`<img src="${m.img}" alt="${m.n}">`:`<span class="init">${init}</span>`}</div>
@@ -612,6 +617,7 @@ function card(m){
 }
 document.getElementById('phdgrid').innerHTML=PHD.map(card).join('');
 document.getElementById('msgrid').innerHTML=MS.map(card).join('');
+document.getElementById('uggrid').innerHTML=UG.map(card).join('');
 
 function show(p){
   if(!document.getElementById('p-'+p)) p='home';
